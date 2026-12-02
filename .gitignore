@@ -1,0 +1,5 @@
+parking
+*.o
+*.exe
+.vscode/
+.idea/
