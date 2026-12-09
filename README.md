@@ -8,6 +8,13 @@ C++17, standard library only.
     g++ -std=c++17 -Wall -Wextra -o parking main.cpp
     ./parking
 
+### Windows build with the app icon (MinGW-w64)
+    windres app.rc -O coff -o app.res
+    g++ -std=c++17 -Wall -Wextra -o parking.exe main.cpp app.res
+    parking.exe
+
+![Icon](assets/icon.png)
+
 ## Patterns
 - **Builder**: `ParkingReservationBuilder` (in ParkingReservation.h) sets driver name,
   registration number, location, entry time, expected exit time and vehicle type with
@@ -17,11 +24,21 @@ C++17, standard library only.
   `std::unique_ptr<ParkingSpace>` backed by `RegularParkingSpace`,
   `ElectricVehicleParkingSpace` or `DisabledParkingSpace`. `ParkingSpace` is the common
   interface (pure virtual class).
+- **Adapter**: `OldParkingSensorAdapter` (in ParkingSensor.h) implements the application's
+  `ParkingSensor::isOccupied()` by forwarding to the legacy `OldParkingSensor::checkOccupied()`.
+  Every space receives its sensor through this adapter, so a space is available only when it
+  is not reserved and its sensor detects no vehicle.
+- **Singleton**: `ParkingManager::getInstance()` returns the single manager (Meyers Singleton:
+  private constructor, copy/move deleted). It manages all spaces, registers reservations
+  (`registerReservation`), checks availability (`checkAvailability`) and displays parking
+  information (`displayParkingInfo`).
 
 ## Files
 - Types.h: enums + small DateTime
 - ParkingSpace.h: interface, AbstractParkingSpace, 3 concrete spaces
 - ParkingSpaceFactory.h: factory
+- ParkingSensor.h: old sensor, ParkingSensor interface, adapter
 - ParkingReservation.h: reservation + builder
-- ParkingManager.h: finds and reserves spaces
+- ParkingManager.h: singleton manager (spaces, reservations, availability, info)
 - main.cpp: demo
+- assets/icon.svg, icon.png, icon.ico: app icon; app.rc: Windows resource that embeds it

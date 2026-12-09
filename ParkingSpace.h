@@ -1,9 +1,11 @@
 #pragma once
+#include <memory>
 #include <stdexcept>
 #include <string>
 #include <sstream>
 #include <iomanip>
 #include "Types.h"
+#include "ParkingSensor.h"
 
 // Common interface implemented by every parking space.
 class ParkingSpace {
@@ -15,9 +17,14 @@ public:
     virtual ParkingSpaceType getType() const = 0;
     virtual double getHourlyRate() const = 0;
 
+    // Available = not reserved and the sensor (if any) detects no vehicle.
     virtual bool isAvailable() const = 0;
     virtual void occupy() = 0;
     virtual void release() = 0;
+
+    // The space only knows the ParkingSensor interface (see Adapter in ParkingSensor.h).
+    virtual void attachSensor(std::shared_ptr<ParkingSensor> sensor) = 0;
+    virtual bool isSensorOccupied() const = 0;
 
     // Whether a vehicle of this type is allowed to park here.
     virtual bool canAccommodate(VehicleType vehicleType) const = 0;
@@ -33,27 +40,31 @@ public:
 
     std::string getId() const override { return id_; }
     std::string getLocation() const override { return location_; }
-    bool isAvailable() const override { return available_; }
+    bool isAvailable() const override { return !reserved_ && !isSensorOccupied(); }
 
     void occupy() override {
-        if (!available_) throw std::logic_error("Space " + id_ + " is already occupied");
-        available_ = false;
+        if (!isAvailable()) throw std::logic_error("Space " + id_ + " is already occupied");
+        reserved_ = true;
     }
 
-    void release() override { available_ = true; }
+    void release() override { reserved_ = false; }
+
+    void attachSensor(std::shared_ptr<ParkingSensor> sensor) override { sensor_ = std::move(sensor); }
+    bool isSensorOccupied() const override { return sensor_ && sensor_->isOccupied(); }
 
     std::string describe() const override {
         std::ostringstream os;
         os << id_ << " [" << toString(getType()) << "] at " << location_ << ", "
            << std::fixed << std::setprecision(2) << getHourlyRate() << " AMD/h, "
-           << (available_ ? "available" : "occupied");
+           << (reserved_ ? "reserved" : isSensorOccupied() ? "occupied (sensor)" : "available");
         return os.str();
     }
 
 private:
     std::string id_;
     std::string location_;
-    bool available_ = true;
+    bool reserved_ = false;
+    std::shared_ptr<ParkingSensor> sensor_;
 };
 
 class RegularParkingSpace : public AbstractParkingSpace {

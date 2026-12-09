@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2F6FEB"/>
+      <stop offset="1" stop-color="#1B3F9E"/>
+    </linearGradient>
+  </defs>
+  <!-- rounded square background -->
+  <rect x="8" y="8" width="240" height="240" rx="52" fill="url(#bg)"/>
+  <!-- white parking sign -->
+  <rect x="44" y="44" width="168" height="168" rx="30" fill="#FFFFFF"/>
+  <!-- the letter P -->
+  <path d="M92 188 V68 h44 a36 36 0 0 1 0 72 h-20 v48 z M116 90 v28 h18 a14 14 0 0 0 0 -28 z"
+        fill="#1B3F9E" fill-rule="evenodd"/>
+  <!-- "smart" sensor signal: dot + two arcs -->
+  <circle cx="190" cy="190" r="30" fill="#22C55E" stroke="#FFFFFF" stroke-width="8"/>
+  <circle cx="183" cy="197" r="5" fill="#FFFFFF"/>
+  <path d="M183 182 a15 15 0 0 1 15 15" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+  <path d="M183 172 a25 25 0 0 1 25 25" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+</svg>
