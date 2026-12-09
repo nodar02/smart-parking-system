@@ -8,7 +8,7 @@ C++17, standard library only.
     g++ -std=c++17 -Wall -Wextra -o parking main.cpp
     ./parking
 
-### Visual Studio 2022
+### Visual Studio (2022 or 2026)
 Open `SmartParkingSystem.sln`, choose `Debug | x64` and press **Ctrl+F5**.
 The project is set to C++17 and compiles `app.rc`, so `parking.exe` gets the app icon.
 
