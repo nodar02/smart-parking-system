@@ -8,6 +8,10 @@ C++17, standard library only.
     g++ -std=c++17 -Wall -Wextra -o parking main.cpp
     ./parking
 
+### Visual Studio 2022
+Open `SmartParkingSystem.sln`, choose `Debug | x64` and press **Ctrl+F5**.
+The project is set to C++17 and compiles `app.rc`, so `parking.exe` gets the app icon.
+
 ### Windows build with the app icon (MinGW-w64)
     windres app.rc -O coff -o app.res
     g++ -std=c++17 -Wall -Wextra -o parking.exe main.cpp app.res
@@ -41,4 +45,5 @@ C++17, standard library only.
 - ParkingReservation.h: reservation + builder
 - ParkingManager.h: singleton manager (spaces, reservations, availability, info)
 - main.cpp: demo
+- SmartParkingSystem.sln / .vcxproj / .vcxproj.filters: Visual Studio 2022 solution
 - assets/icon.svg, icon.png, icon.ico: app icon; app.rc: Windows resource that embeds it
