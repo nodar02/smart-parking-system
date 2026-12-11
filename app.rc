@@ -1,0 +1,2 @@
+// Windows resource file: puts assets/icon.ico on parking.exe
+IDI_APP_ICON ICON "assets/icon.ico"
